@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CardIQ Strategic Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Raleway', sans-serif; background: #f5f4f1; min-height: 100vh; }
+.app { padding: 28px 32px; }
+.header-left {}
+.mc-logo-wrap { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+h1 { font-size:28px; font-weight:900; color:#141413; letter-spacing:-0.5px; line-height:1.1; }
+.subtitle { font-size:14px; color:#555; font-weight:500; max-width:640px; line-height:1.5; margin-top:6px; }
+.ctrl-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; margin-bottom:18px; }
+.btn { padding:8px 14px; border-radius:6px; border:none; cursor:pointer; font-family:'Raleway',sans-serif; font-weight:700; font-size:12px; display:flex; align-items:center; gap:6px; transition:opacity 0.15s; }
+.btn:hover { opacity:0.82; }
+.btn-outline { background:white; color:#333; border:1px solid #ddd; }
+.btn-orange { background:#ff671b; color:white; }
+.btn-amber { background:#ffc81f; color:#141413; }
+.btn-dark { background:#141413; color:white; }
+.roadmap-scroll { overflow-x:auto; }
+.roadmap-inner { display:inline-block; min-width:100%; }
+.init-card { position:absolute; border-radius:6px; color:white; font-size:11px; font-weight:600; padding:8px 22px 8px 10px; display:flex; align-items:flex-start; gap:6px; line-height:1.4; box-shadow:0 2px 5px rgba(0,0,0,0.14); z-index:10; transition:box-shadow 0.15s; user-select:none; cursor:default; }
+.init-card:hover { box-shadow:0 4px 10px rgba(0,0,0,0.2); z-index:20; }
+.init-card.edit-mode { cursor:grab; outline:1px dashed rgba(255,255,255,0.35); padding-left:20px; }
+.init-card.edit-mode:active { cursor:grabbing; }
+.init-card.dragging { opacity:0.25; }
+.card-icon { width:13px; height:13px; flex-shrink:0; margin-top:1px; opacity:0.85; }
+.card-icon svg { width:13px; height:13px; }
+.card-text { flex:1; outline:none; }
+.card-text[contenteditable="true"] { border-bottom:1px dashed rgba(255,255,255,0.5); cursor:text; }
+.resize-h { position:absolute; right:0; top:0; bottom:0; width:12px; cursor:ew-resize; display:flex; align-items:center; justify-content:center; border-radius:0 6px 6px 0; transition:background 0.15s; }
+.resize-h:hover { background:rgba(255,255,255,0.2); }
+.del-h { position:absolute; left:0; top:0; bottom:0; width:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; border-radius:6px 0 0 6px; transition:background 0.15s; opacity:0.7; }
+.del-h:hover { background:rgba(255,255,255,0.25); opacity:1; }
+.timeline-zone { flex:1; background:#f9f8f6; border-radius:0 8px 8px 0; box-shadow:0 1px 4px rgba(0,0,0,0.07); position:relative; overflow:hidden; }
+.add-card-btn { display:flex; align-items:center; gap:6px; background:rgba(255,255,255,0.18); border:1px dashed rgba(255,255,255,0.4); border-radius:5px; color:white; font-family:'Raleway',sans-serif; font-weight:700; font-size:11px; cursor:pointer; padding:6px 10px; margin-bottom:10px; }
+.add-card-btn:hover { background:rgba(255,255,255,0.28); }
+.legend { display:flex; gap:20px; flex-wrap:wrap; margin-top:20px; padding-top:16px; border-top:1px solid #e3dfd7; }
+.legend-item { display:flex; align-items:flex-start; gap:6px; }
+.legend-item svg { width:14px; height:14px; color:#333; flex-shrink:0; margin-top:1px; }
+.legend-label { font-size:11px; color:#555; font-weight:500; line-height:1.3; }
+.save-notice { margin-top:14px; padding:10px 14px; background:rgba(141,185,46,0.1); border:1px solid rgba(141,185,46,0.3); border-radius:6px; font-size:12px; color:#444; line-height:1.5; }
+.save-notice strong { color:#141413; }
+</style>
+</head>
+<body>
+<div class="app">
+<div class="mc-logo-wrap">
+  <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" width="40" height="40">
+    <circle cx="15" cy="20" r="12" fill="#EB001B"/>
+    <circle cx="25" cy="20" r="12" fill="#F79E1B"/>
+    <path d="M20 10.4a12 12 0 0 1 0 19.2A12 12 0 0 1 20 10.4z" fill="#FF5F00"/>
+  </svg>
+  <span style="font-size:13px;font-weight:800;color:#141413;letter-spacing:-0.3px;">Mastercard CardIQ</span>
+</div>
+<h1>CardIQ Strategic Roadmap</h1>
+<p class="subtitle">CardIQ is Mastercard's global Card Data Intelligence Service — a data extraction and delivery engine that discovers, validates, and distributes card intelligence across Mastercard</p>
+
+<div class="ctrl-row" id="ctrlRow">
+  <button class="btn btn-amber" onclick="toggleAllOutcomes()" id="outcomesBtn">
+    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    Expand All Outcomes
+  </button>
+  <button class="btn btn-outline" onclick="toggleEditMode()" id="editBtn">
+    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    Edit Mode
+  </button>
+  <button class="btn btn-outline" onclick="exportJSON()" id="exportBtn" style="display:none">
+    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Export JSON
+  </button>
+  <button class="btn btn-outline" onclick="importJSON()" id="importBtn" style="display:none">
+    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    Import JSON
+  </button>
+  <button class="btn btn-dark" onclick="resetToDefault()" id="resetBtn" style="display:none">
+    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.2"/></svg>
+    Reset to Default
+  </button>
+</div>
+
+<div class="roadmap-scroll"><div class="roadmap-inner" id="roadmapInner"></div></div>
+
+<div class="legend">
+  <div class="legend-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg><span class="legend-label">Data &<br>Storage</span></div>
+  <div class="legend-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49"/><path d="M7.76 7.76a6 6 0 0 0 0 8.49"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg><span class="legend-label">API &<br>Integration</span></div>
+  <div class="legend-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span class="legend-label">Compliance &<br>Governance</span></div>
+  <div class="legend-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.84A2.5 2.5 0 0 1 9.5 2"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.84A2.5 2.5 0 0 0 14.5 2"/></svg><span class="legend-label">AI &<br>Intelligence</span></div>
+  <div class="legend-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="legend-label">Analytics &<br>Insights</span></div>
+  <div class="legend-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span class="legend-label">Automation</span></div>
+  <div class="legend-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span class="legend-label">Performance &<br>Scaling</span></div>
+  <div class="legend-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="legend-label">User Experience<br>& Operations</span></div>
+</div>
+<div class="save-notice">
+  <strong>💾 Auto-Save Enabled:</strong> All changes are automatically saved to your browser. Use "Export JSON" to backup your roadmap or "Import JSON" to load a saved version.<br>
+  <strong>💡 Tip:</strong> Use "Expand All Outcomes" before taking a screenshot to capture all outcomes.
+</div>
+</div>
+
+<input type="file" id="fileInput" accept=".json" style="display:none" onchange="handleImport(event)">
+
+<script>
+const SVG = {
+  database:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`,
+  plug:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49"/><path d="M7.76 7.76a6 6 0 0 0 0 8.49"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>`,
+  shield:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+  brain:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.84A2.5 2.5 0 0 1 9.5 2"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.84A2.5 2.5 0 0 0 14.5 2"/></svg>`,
+  chart:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+  zap:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+  trending:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>`,
+  users:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  layers:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+  plus:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+  minus:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+  check:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`,
+  grip:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>`,
+  trash:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`,
+  map:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  globe:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+};
+
+function getIcon(n){return SVG[n]||SVG.layers;}
+function getInitiativeIcon(name){
+  const l=name.toLowerCase();
+  if(l.includes('data model')||l.includes('schema')||l.includes('storage')||(l.includes('data')&&!l.includes('dashboard')))return'database';
+  if(l.includes('api')||l.includes('integration')||l.includes('coverage')||l.includes('endpoint'))return'plug';
+  if(l.includes('governance')||l.includes('compliance')||l.includes('gdpr')||l.includes('safeguard')||l.includes('control'))return'shield';
+  if(l.includes('ai')||l.includes('model')||l.includes('intelligence')||l.includes('discovery')||l.includes('multilingual')||l.includes('extraction')||l.includes('prompt')||l.includes('scout')||l.includes('aggregator'))return'brain';
+  if(l.includes('dashboard')||l.includes('visualization')||l.includes('analytic')||l.includes('insight')||l.includes('comparison')||l.includes('trend'))return'chart';
+  if(l.includes('automation')||l.includes('automated')||l.includes('recovery')||l.includes('orchestrat'))return'zap';
+  if(l.includes('performance')||l.includes('scaling')||l.includes('scale')||l.includes('throughput')||l.includes('concurrency')||l.includes('reliability')||l.includes('caching'))return'trending';
+  if(l.includes('ux')||l.includes('user')||l.includes('interface')||l.includes('search')||l.includes('filter')||l.includes('navigation')||l.includes('training')||l.includes('onboarding')||l.includes('operations')||l.includes('playbook')||l.includes('team'))return'users';
+  return'layers';
+}
+
+const QUARTERS=[
+  {period:"Q2 2026",region:"LAC"},
+  {period:"Q3 2026",region:"LAC"},
+  {period:"Q4 2026",region:"NAM"},
+  {period:"Q1 2027",region:"EU + EEMEA"},
+  {period:"Q2 2027",region:"EU + EEMEA"},
+  {period:"Q3 2027",region:"AP + Global"},
+];
+const REGION_BANDS=[
+  {label:"LAC Production & Rollout",cols:2},
+  {label:"NAM Production Rollout",cols:1},
+  {label:"EU & EEMEA Production & Rollout",cols:2},
+  {label:"AP & Global Hardening",cols:1},
+];
+const DEFAULT_THEMES=[
+  {
+    name:"Platform & Service Enablement",
+    description:"The enterprise foundation that turns CardIQ into Mastercard's global intelligence platform.",
+    intendedOutcomes:[
+      "A unified, enterprise-grade foundation that supports CardIQ's evolution into a global intelligence service",
+      "A stable, scalable platform that Mastercard teams can trust to deliver consistent, high-quality intelligence",
+      "A governed service layer that grows with the business and adapts to new markets and internal needs",
+      "A future-ready architecture that accelerates innovation rather than limiting it"
+    ],
+    color:"#ff671b",
+    initiatives:[
+      {name:"Establish global canonical card IDs for cross-run consistency, deduplication, and downstream product integration.",startQuarter:0,span:1},
+      {name:"Build service architecture with defined performance standards",startQuarter:0,span:2},
+      {name:"Add model and prompt version control",startQuarter:1,span:1},
+      {name:"Launch initial API for consumption across first internal Mastercard product",startQuarter:1,span:1,laneIndex:2},
+      {name:"Increase throughput, caching, and run efficiency",startQuarter:1,span:1},
+      {name:"Update data model (global v1.1) with regional extensions",startQuarter:0,span:5},
+      {name:"Expand API coverage for EEMEA issuers",startQuarter:3,span:1,laneIndex:2},
+      {name:"Scale concurrency and regional performance",startQuarter:2,span:2},
+      {name:"Enhance monitoring and recovery automation",startQuarter:2,span:1},
+      {name:"Create centralized content cache and state layer to unify snapshots across discovery, extraction, and compliance.",startQuarter:0,span:2,laneIndex:1},
+      {name:"Execute major scaling uplift (parallel jobs, routing optimization)",startQuarter:2,span:2},
+      {name:"Expand caching and storage for AP data volume",startQuarter:4,span:1},
+      {name:"Define measurable service performance standards",startQuarter:4,span:1},
+      {name:"Launch global operational dashboards",startQuarter:4,span:1},
+      {name:"Improve global reliability and performance",startQuarter:4,span:1},
+      {name:"Deploy orchestration layer for automated task recovery, run supervision, and system-wide telemetry.",startQuarter:0,span:2,laneIndex:1},
+      {name:"Launch system health dashboards tracking model costs, run stability, coverage, failure rates, and pipeline performance.",startQuarter:2,span:4,laneIndex:0},
+      {name:"Implement structured versioning for the CardIQ data model and APIs",startQuarter:0,span:1,laneIndex:3},
+      {name:"Add change-control and compatibility safeguards",startQuarter:5,span:1},
+      {name:"Establish governance for model evolution",startQuarter:5,span:1}
+    ]
+  },
+  {
+    name:"Intelligence Engine",
+    description:"Turn global card complexity into precise, continuously evolving intelligence powered by advanced AI that keeps CardIQ ahead of the market.",
+    intendedOutcomes:[
+      "A continuously learning intelligence core that elevates Mastercard's understanding of global card markets",
+      "AI capabilities that deliver clarity from complexity across every region, language, and regulatory environment",
+      "An adaptable intelligence system that advances ahead of market change",
+      "A trusted source of truth that empowers Mastercard to make sharper, faster, data-driven decisions"
+    ],
+    color:"#f38b00",
+    initiatives:[
+      {name:"Optimize LAC discovery and extraction",startQuarter:0,span:1},
+      {name:"Implement LAC compliance logic",startQuarter:0,span:1},
+      {name:"Add typed fields, difficulty scoring, and evidence checks for stable extraction.",startQuarter:0,span:1},
+      {name:"Add unified country-level metadata across all agents for consistent regional logic.",startQuarter:0,span:6},
+      {name:"Expand high-volume English extraction for NAM",startQuarter:2,span:1,laneIndex:2},
+      {name:"Add NAM compliance interpretation",startQuarter:2,span:1,laneIndex:2},
+      {name:"Add Scout stability: canonical URLs, JS rendering, deterministic merge logic.",startQuarter:0,span:2},
+      {name:"Add field-rule governance and refine prompts for consistent extraction.",startQuarter:1,span:1},
+      {name:"Improve extraction using image cues (chip/contactless) and form detection.",startQuarter:1,span:1},
+      {name:"Add EEMEA multilingual extraction",startQuarter:3,span:1,laneIndex:2},
+      {name:"Optimize EEMEA discovery + exclusions",startQuarter:4,span:1,laneIndex:2},
+      {name:"Add EU multilingual extraction",startQuarter:3,span:1,laneIndex:3},
+      {name:"Implement GDPR-aligned compliance logic",startQuarter:3,span:1,laneIndex:3},
+      {name:"Introduce incremental-update extraction modes (update-check, delta runs) with issuer/card version tracking.",startQuarter:2,span:2},
+      {name:"Add AP multilingual extraction",startQuarter:5,span:1,laneIndex:1},
+      {name:"Improve AP discovery for high-density markets",startQuarter:5,span:1,laneIndex:1},
+      {name:"Integrate diverse AP regulatory logic",startQuarter:4,span:1},
+      {name:"Deploy unified evaluation framework for cross-model testing, run-to-run consistency, and benchmark scoring.",startQuarter:0,span:4,laneIndex:1},
+      {name:"Add image identification & analysis to Scout/Aggregator.",startQuarter:0,span:1,laneIndex:3},
+      {name:"Prioritize data points for prompt refinement and tuning",startQuarter:0,span:1,laneIndex:5},
+      {name:"Prompt tuning, refinement, accuracy evaluations",startQuarter:0,span:6,laneIndex:5}
+    ]
+  },
+  {
+    name:"Experience & Insight Delivery",
+    description:"Transform data into decisions with clear dashboards, insights, and integrations that connect CardIQ's intelligence directly to Mastercard's products and decision-makers.",
+    intendedOutcomes:[
+      "A seamless experience that turns CardIQ's intelligence into intuitive, insight-rich interactions",
+      "Decision-making powered by clear dashboards, trends, comparisons, and visual intelligence",
+      "Connected insights that integrate directly into Mastercard's products and workflows",
+      "A user experience that elevates CardIQ from a tool to a strategic advantage"
+    ],
+    color:"#8db92e",
+    initiatives:[
+      {name:"Deploy LAC insights dashboard",startQuarter:1,span:1,laneIndex:3},
+      {name:"Launch region specific dashboards",startQuarter:0,span:6},
+      {name:"Improve UX (search, filters, tabbed navigation)",startQuarter:1,span:1},
+      {name:"Enhance HITL and admin UI with diffing tools, confidence indicators, evidence previews, and workflow queues.",startQuarter:0,span:4,laneIndex:2},
+      {name:"Add multi-region insights (LAC, EEMEA, EU, NAM)",startQuarter:3,span:3,laneIndex:1},
+      {name:"Add cross-region comparisons",startQuarter:2,span:3},
+      {name:"Expand global trend engine",startQuarter:3,span:1},
+      {name:"Add predictive insights + cross-market alerts",startQuarter:4,span:1},
+      {name:"Add time-series change detection with diff views, trend reporting, and automated alerts.",startQuarter:4,span:2},
+      {name:"Launch conversational search",startQuarter:5,span:1},
+      {name:"Deliver global trend intelligence interface",startQuarter:5,span:1},
+      {name:"Add competitive intelligence module",startQuarter:5,span:1}
+    ]
+  },
+  {
+    name:"Operations",
+    description:"Operational excellence and team enablement to support global CardIQ service delivery.",
+    intendedOutcomes:[
+      "A globally aligned operating model that enables regional teams to run CardIQ with confidence and independence",
+      "A scalable structure that ensures CardIQ remains accurate, consistent, and governed across all markets"
+    ],
+    color:"#ffc81f",
+    initiatives:[
+      {name:"Roll out CardIQ operations to Mastercard regional teams (or RBR)",startQuarter:5,span:1},
+      {name:"Deliver training, onboarding, and operational playbooks",startQuarter:5,span:1}
+    ]
+  }
+];
+
+const QW=224,TOP_PAD=24,BOT_PAD=16,CARD_GAP=12,CHAR_W=7;
+let themes=JSON.parse(JSON.stringify(DEFAULT_THEMES));
+let isEditMode=false,expandedThemes=new Set(),dragState=null;
+
+try{const s=localStorage.getItem('cardiq-roadmap');if(s)themes=JSON.parse(s);}catch(e){}
+function save(){try{localStorage.setItem('cardiq-roadmap',JSON.stringify(themes));}catch(e){}}
+
+function estimateCardHeight(text,span){
+  const avail=(span*QW-32)-(16+8+32);
+  const cpl=Math.max(1,Math.floor(avail/CHAR_W));
+  const lines=Math.ceil(text.length/cpl);
+  return Math.max(44,10+lines*18+10);
+}
+
+function calcPositions(initiatives){
+  const heights=initiatives.map(i=>estimateCardHeight(i.name,i.span));
+  const placed=[];
+  const positions=new Array(initiatives.length);
+  initiatives.forEach((init,idx)=>{
+    if(init.yPosition!==undefined){
+      placed.push({x:init.startQuarter*QW,w:init.span*QW,y:init.yPosition,h:heights[idx]});
+      positions[idx]={y:init.yPosition,h:heights[idx]};
+    }
+  });
+  const autoIdxs=initiatives.map((init,idx)=>init.yPosition===undefined?idx:-1).filter(i=>i>=0);
+  autoIdxs.sort((a,b)=>{
+    const ia=initiatives[a],ib=initiatives[b];
+    if(ia.startQuarter!==ib.startQuarter)return ia.startQuarter-ib.startQuarter;
+    return ib.span-ia.span;
+  });
+  autoIdxs.forEach(idx=>{
+    const init=initiatives[idx];
+    const cx=init.startQuarter*QW,cw=init.span*QW,ch=heights[idx];
+    let y=0,hasCollision=true;
+    while(hasCollision){
+      hasCollision=false;
+      for(const p of placed){
+        const hO=!(cx+cw<=p.x||cx>=p.x+p.w);
+        if(hO){const vO=!(y>=p.y+p.h+CARD_GAP||y+ch+CARD_GAP<=p.y);if(vO){y=p.y+p.h+CARD_GAP;hasCollision=true;break;}}
+      }
+    }
+    placed.push({x:cx,w:cw,y,h:ch});
+    positions[idx]={y,h:ch};
+  });
+  const totalH=placed.length?Math.max(...placed.map(p=>p.y+p.h)):100;
+  return{positions,heights,totalH};
+}
+
+function render(){
+  const inner=document.getElementById('roadmapInner');
+  inner.innerHTML='';
+
+  // Quarter header
+  const qHeader=document.createElement('div');
+  qHeader.style.cssText='display:flex;margin-bottom:4px;';
+  const ls=document.createElement('div');
+  ls.style.cssText='width:256px;flex-shrink:0;padding-right:8px;display:flex;align-items:flex-end;';
+  ls.innerHTML='<h3 style="font-size:12px;font-weight:700;color:#141413;text-transform:uppercase;letter-spacing:0.5px;">STRATEGIC THEMES</h3>';
+  qHeader.appendChild(ls);
+  QUARTERS.forEach(q=>{
+    const cell=document.createElement('div');
+    cell.style.cssText=`width:${QW}px;flex-shrink:0;`;
+    const isGlobal=q.region.includes('Global');
+    cell.innerHTML=`<div style="font-size:13px;font-weight:700;color:#141413;display:flex;align-items:center;gap:5px;margin-bottom:2px;"><span style="color:#ff671b;width:13px;height:13px;display:inline-flex;">${isGlobal?SVG.globe:SVG.map}</span>${q.period}</div>`;
+    qHeader.appendChild(cell);
+  });
+  inner.appendChild(qHeader);
+
+  // Region bands
+  const bands=document.createElement('div');
+  bands.style.cssText='display:flex;margin-bottom:8px;';
+  const bs=document.createElement('div');
+  bs.style.cssText='width:256px;flex-shrink:0;';
+  bands.appendChild(bs);
+  REGION_BANDS.forEach(band=>{
+    const b=document.createElement('div');
+    b.style.cssText=`width:${band.cols*QW}px;flex-shrink:0;border-left:2px solid #ff671b;border-right:2px solid #ff671b;padding:4px 6px;display:flex;align-items:center;justify-content:center;`;
+    b.innerHTML=`<span style="font-size:10px;font-weight:700;color:#ff671b;text-align:center;white-space:nowrap;">${band.label}</span>`;
+    bands.appendChild(b);
+  });
+  inner.appendChild(bands);
+
+  // Theme rows
+  themes.forEach((theme,ti)=>{
+    const{positions,heights,totalH}=calcPositions(theme.initiatives);
+    const themeH=Math.max(totalH+TOP_PAD+BOT_PAD,140);
+    const isExpanded=expandedThemes.has(ti);
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;margin-bottom:10px;align-items:stretch;';
+
+    const col=document.createElement('div');
+    col.style.cssText=`width:256px;flex-shrink:0;padding:16px 14px 16px 16px;border-radius:8px 0 0 8px;background:${theme.color};display:flex;flex-direction:column;min-height:${themeH}px;`;
+    let colHTML=`<div style="font-size:15px;font-weight:900;color:white;margin-bottom:8px;line-height:1.2;">${theme.name}</div>`;
+    colHTML+=`<p style="font-size:12px;color:rgba(255,255,255,0.92);line-height:1.5;font-weight:500;margin-bottom:10px;">${theme.description}</p>`;
+    if(isEditMode)colHTML+=`<button class="add-card-btn" onclick="addInitiative(${ti})"><span style="width:14px;height:14px;display:inline-flex;">${SVG.plus}</span>Add Card</button>`;
+    colHTML+=`<div style="margin-top:auto;"><button onclick="toggleOutcomes(${ti})" style="background:none;border:none;color:white;font-family:Raleway,sans-serif;font-weight:700;font-size:11px;cursor:pointer;padding:0;display:flex;align-items:center;gap:5px;margin-bottom:6px;"><span>Outcomes</span><span style="width:13px;height:13px;display:inline-flex;">${isExpanded?SVG.minus:SVG.plus}</span></button>`;
+    if(isExpanded){
+      colHTML+=`<ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">`;
+      theme.intendedOutcomes.forEach(o=>{colHTML+=`<li style="display:flex;gap:6px;align-items:flex-start;font-size:10.5px;color:rgba(255,255,255,0.88);line-height:1.45;"><span style="width:12px;height:12px;display:inline-flex;flex-shrink:0;margin-top:1px;">${SVG.check}</span><span>${o}</span></li>`;});
+      colHTML+=`</ul>`;
+    }
+    colHTML+=`</div>`;
+    col.innerHTML=colHTML;
+    row.appendChild(col);
+
+    const zone=document.createElement('div');
+    zone.className='timeline-zone';
+    zone.style.cssText=`min-height:${themeH}px;`;
+    zone.dataset.ti=ti;
+
+    const grid=document.createElement('div');
+    grid.style.cssText='position:absolute;top:0;left:0;right:0;bottom:0;display:flex;pointer-events:none;';
+    QUARTERS.forEach((_,qi)=>{
+      const gc=document.createElement('div');
+      gc.style.cssText=`width:${QW}px;flex-shrink:0;border-right:1px solid #e8e4dd;${qi%2===0?'background:rgba(227,223,215,0.12)':'background:rgba(227,223,215,0.04)'};`;
+      grid.appendChild(gc);
+    });
+    zone.appendChild(grid);
+
+    theme.initiatives.forEach((init,ii)=>{
+      const pos=positions[ii];
+      if(!pos)return;
+      const h=heights[ii];
+      const iconName=getInitiativeIcon(init.name);
+      const card=document.createElement('div');
+      card.className='init-card'+(isEditMode?' edit-mode':'');
+      card.style.cssText=`background:${theme.color};left:${init.startQuarter*QW+8}px;width:${init.span*QW-16}px;top:${TOP_PAD+pos.y}px;min-height:${h}px;`;
+      card.dataset.ti=ti;card.dataset.ii=ii;
+      let cHTML=`<span class="card-icon" style="color:white;">${getIcon(iconName)}</span>`;
+      cHTML+=`<span class="card-text" ${isEditMode?'contenteditable="true"':''} data-ti="${ti}" data-ii="${ii}">${init.name}</span>`;
+      if(isEditMode){
+        cHTML+=`<div class="resize-h" data-ti="${ti}" data-ii="${ii}"><span style="width:10px;height:10px;display:inline-flex;opacity:0.6;">${SVG.grip}</span></div>`;
+        cHTML+=`<div class="del-h" data-ti="${ti}" data-ii="${ii}"><span style="width:10px;height:10px;display:inline-flex;">${SVG.trash}</span></div>`;
+      }
+      card.innerHTML=cHTML;
+      zone.appendChild(card);
+    });
+
+    if(isEditMode){
+      zone.addEventListener('dragover',e=>{e.preventDefault();zone.style.outline='2px solid #ff671b';zone.style.outlineOffset='-2px';});
+      zone.addEventListener('dragleave',()=>{zone.style.outline='none';});
+      zone.addEventListener('drop',e=>{
+        e.preventDefault();zone.style.outline='none';
+        if(!dragState||dragState.ti!==ti)return;
+        const rect=zone.getBoundingClientRect();
+        const relX=e.clientX-rect.left;
+        const relY=e.clientY-rect.top-TOP_PAD;
+        themes[ti].initiatives[dragState.ii].startQuarter=Math.max(0,Math.min(5,Math.floor(relX/QW)));
+        themes[ti].initiatives[dragState.ii].yPosition=Math.max(0,relY);
+        save();render();
+      });
+    }
+    row.appendChild(zone);
+    inner.appendChild(row);
+  });
+
+  wireEvents();
+}
+
+function wireEvents(){
+  document.querySelectorAll('.init-card.edit-mode').forEach(card=>{
+    card.setAttribute('draggable','true');
+    card.addEventListener('dragstart',e=>{
+      dragState={ti:parseInt(card.dataset.ti),ii:parseInt(card.dataset.ii)};
+      setTimeout(()=>card.classList.add('dragging'),0);
+      e.dataTransfer.effectAllowed='move';
+    });
+    card.addEventListener('dragend',()=>{card.classList.remove('dragging');dragState=null;});
+  });
+  document.querySelectorAll('.card-text[contenteditable="true"]').forEach(el=>{
+    el.addEventListener('mousedown',e=>e.stopPropagation());
+    el.addEventListener('blur',e=>{
+      const ti=parseInt(el.dataset.ti),ii=parseInt(el.dataset.ii);
+      themes[ti].initiatives[ii].name=el.textContent;save();
+    });
+  });
+  document.querySelectorAll('.resize-h').forEach(el=>{
+    el.addEventListener('mousedown',e=>{
+      e.preventDefault();e.stopPropagation();
+      const ti=parseInt(el.dataset.ti),ii=parseInt(el.dataset.ii);
+      const startX=e.clientX,startSpan=themes[ti].initiatives[ii].span;
+      const onMove=me=>{
+        const qd=Math.round((me.clientX-startX)/QW);
+        const ns=Math.max(1,Math.min(6-themes[ti].initiatives[ii].startQuarter,startSpan+qd));
+        if(ns!==themes[ti].initiatives[ii].span){themes[ti].initiatives[ii].span=ns;save();render();}
+      };
+      const onUp=()=>{document.removeEventListener('mousemove',onMove);document.removeEventListener('mouseup',onUp);};
+      document.addEventListener('mousemove',onMove);document.addEventListener('mouseup',onUp);
+    });
+  });
+  document.querySelectorAll('.del-h').forEach(el=>{
+    el.addEventListener('click',e=>{
+      e.stopPropagation();
+      const ti=parseInt(el.dataset.ti),ii=parseInt(el.dataset.ii);
+      themes[ti].initiatives.splice(ii,1);save();render();
+    });
+  });
+}
+
+function toggleOutcomes(ti){if(expandedThemes.has(ti))expandedThemes.delete(ti);else expandedThemes.add(ti);render();}
+function toggleAllOutcomes(){
+  const btn=document.getElementById('outcomesBtn');
+  if(expandedThemes.size===themes.length){
+    expandedThemes.clear();
+    btn.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg> Expand All Outcomes`;
+  }else{
+    themes.forEach((_,i)=>expandedThemes.add(i));
+    btn.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg> Collapse All Outcomes`;
+  }
+  render();
+}
+function toggleEditMode(){
+  isEditMode=!isEditMode;
+  const btn=document.getElementById('editBtn');
+  const eBtn=document.getElementById('exportBtn');
+  const iBtn=document.getElementById('importBtn');
+  const rBtn=document.getElementById('resetBtn');
+  if(isEditMode){
+    btn.className='btn btn-orange';
+    btn.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Done Editing`;
+    eBtn.style.display='flex';iBtn.style.display='flex';rBtn.style.display='flex';
+  }else{
+    btn.className='btn btn-outline';
+    btn.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Edit Mode`;
+    eBtn.style.display='none';iBtn.style.display='none';rBtn.style.display='none';
+  }
+  render();
+}
+function addInitiative(ti){themes[ti].initiatives.push({name:"New Initiative",startQuarter:0,span:1});save();render();}
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(themes,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='cardiq-roadmap-data.json';a.click();
+  URL.revokeObjectURL(url);
+}
+function importJSON(){document.getElementById('fileInput').click();}
+function handleImport(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{try{themes=JSON.parse(ev.target.result);save();render();}catch{alert('Invalid JSON file.');}};
+  reader.readAsText(file);e.target.value='';
+}
+function resetToDefault(){
+  if(confirm('Reset to default roadmap? All changes will be lost.')){
+    themes=JSON.parse(JSON.stringify(DEFAULT_THEMES));
+    localStorage.removeItem('cardiq-roadmap');render();
+  }
+}
+
+render();
+</script>
+</body>
+</html>
